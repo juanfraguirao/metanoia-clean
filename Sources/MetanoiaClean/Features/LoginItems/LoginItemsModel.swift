@@ -61,6 +61,7 @@ final class LoginItemsModel: ObservableObject {
     func openSettings() {
         if let url = URL(string: "x-apple.systempreferences:com.apple.LoginItems-Settings.extension") {
             NSWorkspace.shared.open(url)
+            ToastCenter.settingsOpened()
         }
     }
 
@@ -74,5 +75,6 @@ final class LoginItemsModel: ObservableObject {
     func copyLabel(_ item: LaunchItem) {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(item.label, forType: .string)
+        ToastCenter.post(L("toast.copied"))
     }
 }

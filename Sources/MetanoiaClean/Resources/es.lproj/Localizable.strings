@@ -146,3 +146,7 @@
 "donate.title" = "Apoya a Studio Metanoia";
 "donate.reason" = "Metanoia Clean es gratis. Tu donación nos ayuda a seguir desarrollando más apps gratuitas.";
 "donate.short" = "Apoya las apps gratuitas";
+
+"toast.pathCopied" = "Ruta copiada";
+"toast.settingsOpened" = "Se abrieron los Ajustes del Sistema";
+"toast.copied" = "Copiado";

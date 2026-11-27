@@ -125,7 +125,7 @@ private struct CPUCard: View, Equatable {
         GlassCard {
             VStack(alignment: .leading, spacing: 10) {
                 cardHeader("monitor.cpu", "cpu", trailing: L("monitor.cores", cores.count))
-                Text(Format.percent(cpu)).font(.mcHeadline(40)).foregroundStyle(Theme.gold).monospacedDigit()
+                Text(Format.percent(cpu)).font(.mcHeadline(40)).foregroundStyle(Theme.gold).monospacedDigit().mcNumeric(Format.percent(cpu))
                 Sparkline(values: history, maxValue: 1)
                 HStack(alignment: .bottom, spacing: 3) {
                     ForEach(Array(cores.enumerated()), id: \.offset) { _, c in
@@ -161,6 +161,7 @@ private struct MemoryCard: View, Equatable {
                 cardHeader("monitor.memory", "memorychip", trailing: SizeFormat.string(Int64(m.total)))
                 HStack(alignment: .firstTextBaseline) {
                     Text(Format.percent(m.usedFraction)).font(.mcHeadline(40)).foregroundStyle(Theme.gold).monospacedDigit()
+                        .mcNumeric(Format.percent(m.usedFraction))
                     Spacer()
                     Text(L(pressureKey)).font(.mcLabel(10)).textCase(.uppercase).lineLimit(1)
                         .foregroundStyle(pressure == .normal ? Theme.green : Theme.gold)
@@ -183,7 +184,7 @@ private struct DiskCard: View, Equatable {
         GlassCard {
             VStack(alignment: .leading, spacing: 10) {
                 cardHeader("monitor.disk", "internaldrive", trailing: SizeFormat.string(total))
-                SizeText(bytes: free, font: .mcHeadline(40), gold: true)
+                SizeText(bytes: free, font: .mcHeadline(40), gold: true, animated: true)
                 Text(L("monitor.disk.free")).mcLabel(size: 9.5)
                 MeterBar(fraction: total > 0 ? Double(total - free) / Double(total) : 0)
                 stat("monitor.disk.used", UInt64(max(0, total - free)))
@@ -206,11 +207,13 @@ private struct NetworkCard: View, Equatable {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("↓ " + L("monitor.net.down")).mcLabel(size: 9.5).lineLimit(1)
                         Text(Format.rate(down)).font(.mcHeadline(22)).foregroundStyle(Theme.text).monospacedDigit().lineLimit(1)
+                            .mcNumeric(Format.rate(down))
                     }
                     Spacer()
                     VStack(alignment: .trailing, spacing: 2) {
                         Text("↑ " + L("monitor.net.up")).mcLabel(size: 9.5).lineLimit(1)
                         Text(Format.rate(up)).font(.mcHeadline(22)).foregroundStyle(Theme.text).monospacedDigit().lineLimit(1)
+                            .mcNumeric(Format.rate(up))
                     }
                 }
                 Sparkline(values: downHistory, color: Theme.purple, height: 34)
@@ -229,6 +232,7 @@ private struct BatteryCard: View, Equatable {
             VStack(alignment: .leading, spacing: 10) {
                 cardHeader("monitor.battery", b.isCharging ? "battery.100.bolt" : "battery.75")
                 Text(Format.percent(Double(b.percent) / 100)).font(.mcHeadline(40)).foregroundStyle(Theme.gold).monospacedDigit()
+                    .mcNumeric(b.percent)
                 MeterBar(fraction: Double(b.percent) / 100, tint: b.percent <= 20 && !b.isCharging ? Theme.gold : Theme.purple)
                 VStack(spacing: 4) {
                     textStat("monitor.battery.state", L(b.isCharging ? "monitor.battery.charging" : (b.onACPower ? "monitor.battery.plugged" : "monitor.battery.discharging")))
@@ -251,7 +255,7 @@ private struct SystemCard: View, Equatable {
         GlassCard {
             VStack(alignment: .leading, spacing: 10) {
                 cardHeader("monitor.system", "clock")
-                Text(uptime).font(.mcHeadline(32)).foregroundStyle(Theme.text).monospacedDigit()
+                Text(uptime).font(.mcHeadline(32)).foregroundStyle(Theme.text).monospacedDigit().mcNumeric(uptime)
                 Text(L("monitor.uptime")).mcLabel(size: 9.5)
             }
         }

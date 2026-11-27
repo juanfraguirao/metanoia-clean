@@ -138,8 +138,9 @@ struct DuplicatesView: View {
             ScrollView {
                 LazyVStack(spacing: 12) {
                     SectionHeader(label: L("dup.label"), title: L("dup.results.title"),
-                                  highlight: SizeFormat.string(model.totalWasted))
+                                  highlightBytes: model.totalWasted, countUp: !model.entranceDone, countKey: "dup.total")
                         .padding(.bottom, 4)
+                        .mcReveal(index: 0, animate: !model.entranceDone)
                     if !model.hasFullDiskAccess { FullDiskAccessCard() }
                     if model.groups.isEmpty {
                         EmptyState(icon: "checkmark.seal", title: L("dup.empty.title"), message: L("dup.empty.message"))
@@ -147,8 +148,9 @@ struct DuplicatesView: View {
                     } else {
                         Text(LP("dup.summary", model.groups.count)).mcLabel()
                             .frame(maxWidth: .infinity, alignment: .leading)
-                        ForEach(model.groups) { group in
+                        ForEach(Array(model.groups.enumerated()), id: \.element.id) { i, group in
                             DuplicateGroupCard(
+                                index: i + 1, animate: !model.entranceDone,
                                 group: group,
                                 isOpen: model.expanded.contains(group.id),
                                 selected: model.selectedByGroup[group.id] ?? [],
@@ -165,14 +167,15 @@ struct DuplicatesView: View {
                 }
                 .padding(.horizontal, 32).padding(.top, 44).padding(.bottom, 20)
             }
-            actionBar
+            .task { try? await Task.sleep(for: .milliseconds(900)); model.entranceDone = true }
+            actionBar.mcReveal(index: 8, animate: !model.entranceDone)
         }
     }
 
     private var selectedLabel: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(L("common.selected")).mcLabel(size: 9.5)
-            SizeText(bytes: model.selectedSize, font: .mcHeadline(24), gold: true)
+            SizeText(bytes: model.selectedSize, font: .mcHeadline(24), gold: true, animated: true)
         }
     }
 
@@ -208,6 +211,8 @@ struct DuplicatesView: View {
 // MARK: - Group card (plain values + closures: it only redraws when its own group changes)
 
 private struct DuplicateGroupCard: View, Equatable {
+    let index: Int
+    let animate: Bool
     let group: DuplicateGroup
     let isOpen: Bool
     let selected: Set<URL>
@@ -217,12 +222,12 @@ private struct DuplicateGroupCard: View, Equatable {
     let onPreview: (DuplicateFile) -> Void
 
     nonisolated static func == (a: Self, b: Self) -> Bool {
-        a.group == b.group && a.isOpen == b.isOpen && a.selected == b.selected
+        a.index == b.index && a.animate == b.animate && a.group == b.group && a.isOpen == b.isOpen && a.selected == b.selected
     }
 
     var body: some View {
         let first = group.files[0]
-        GlassCard(padding: 0) {
+        GlassCard(padding: 0, hoverLift: true) {
             VStack(spacing: 0) {
                 HStack(spacing: 14) {
                     DuplicateThumb(url: first.url)
@@ -238,7 +243,7 @@ private struct DuplicateGroupCard: View, Equatable {
                         Text(L("dup.wasted")).mcLabel(size: 9.5)
                     }
                     Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.muted)
-                        .rotationEffect(.degrees(isOpen ? 90 : 0)).animation(.mcOut(0.2), value: isOpen)
+                        .rotationEffect(.degrees(isOpen ? 90 : 0)).animation(.mcSpringQuick, value: isOpen)
                         .frame(width: 24, height: 24)
                 }
                 .padding(14)
@@ -248,11 +253,14 @@ private struct DuplicateGroupCard: View, Equatable {
                 if isOpen {
                     Divider().overlay(Theme.line)
                     VStack(spacing: 0) {
-                        ForEach(group.files) { file in copyRow(file) }
+                        ForEach(Array(group.files.enumerated()), id: \.element.id) { i, file in
+                            copyRow(file).mcDisclosureItem(index: i)
+                        }
                     }
                 }
             }
         }
+        .mcEnter(index: index, animate: animate)
     }
 
     private func copyRow(_ file: DuplicateFile) -> some View {

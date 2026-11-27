@@ -16,8 +16,10 @@ struct RootView: View {
             // Sidebar navigation is used constantly: never animate the switch itself
             // (entrance animations inside the sections still run).
             .transaction(value: router.selection) { $0.animation = nil }
+            .mcToastHost()
         }
         .navigationSplitViewStyle(.balanced)
+        .modifier(HiddenToolbarChrome())
         .background(Theme.canvas)
         .sheet(isPresented: $router.showAbout) { AboutView() }
         .sheet(isPresented: Binding(get: { updates.showSheet && !updates.isRequired }, set: { updates.showSheet = $0 })) { UpdateSheet() }
@@ -122,5 +124,20 @@ private struct SidebarFooter: View {
         }
         .padding(.horizontal, 14).padding(.bottom, 12)
         .background(Theme.surface)
+    }
+}
+
+
+/// Removes the grey window-toolbar strip (most visible in full screen) so the
+/// dark canvas runs edge to edge. In full screen the toolbar only shows on hover.
+private struct HiddenToolbarChrome: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(macOS 15.0, *) {
+            content
+                .toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
+                .windowToolbarFullScreenVisibility(.onHover)
+        } else {
+            content.toolbarBackground(.hidden, for: .windowToolbar)
+        }
     }
 }

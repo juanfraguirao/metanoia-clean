@@ -59,13 +59,15 @@ struct PrivacyView: View {
             ScrollView {
                 VStack(spacing: 12) {
                     SectionHeader(label: L("privacy.label"), title: L("privacy.results.title"),
-                                  highlight: SizeFormat.string(model.reports.reduce(0) { $0 + $1.totalSize }))
+                                  highlightBytes: model.reports.reduce(0) { $0 + $1.totalSize }, countUp: !model.entranceDone)
                         .padding(.bottom, 4)
+                        .mcReveal(index: 0, animate: !model.entranceDone)
                     Text(L("privacy.passwordsNote")).font(.system(size: 12)).foregroundStyle(Theme.muted)
                         .frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 6)
+                        .mcReveal(index: 1, animate: !model.entranceDone)
                     ForEach(Array(model.reports.enumerated()), id: \.element.id) { i, report in
                         BrowserCard(report: report, model: model)
-                            .mcEnter(index: i, animate: !model.entranceDone)
+                            .mcEnter(index: i + 2, animate: !model.entranceDone)
                     }
                     if model.reports.isEmpty {
                         EmptyState(icon: "checkmark.seal", title: L("privacy.empty.title"), message: L("privacy.empty.message"))
@@ -73,8 +75,8 @@ struct PrivacyView: View {
                 }
                 .padding(.horizontal, 32).padding(.top, 44).padding(.bottom, 20)
             }
-            .task { try? await Task.sleep(for: .milliseconds(700)); model.markEntranceDone() }
-            actionBar
+            .task { try? await Task.sleep(for: .milliseconds(900)); model.markEntranceDone() }
+            actionBar.mcReveal(index: 8, animate: !model.entranceDone)
         }
     }
 
@@ -82,7 +84,7 @@ struct PrivacyView: View {
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("common.selected")).mcLabel(size: 9.5)
-                SizeText(bytes: model.selectedSize, font: .mcHeadline(24), gold: true)
+                SizeText(bytes: model.selectedSize, font: .mcHeadline(24), gold: true, animated: true)
             }
             Spacer()
             SecondaryButton(title: L("common.rescan"), icon: "arrow.clockwise") { model.startScan() }
@@ -102,7 +104,7 @@ private struct BrowserCard: View {
     private var running: Bool { model.isRunning(report.source) }
 
     var body: some View {
-        GlassCard(padding: 0) {
+        GlassCard(padding: 0, hoverLift: true) {
             VStack(spacing: 0) {
                 header.padding(14)
                 if report.needsFullDiskAccess {

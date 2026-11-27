@@ -46,8 +46,8 @@ struct SystemJunkView: View {
 
     private var scanning: some View {
         VStack(spacing: 22) {
-            ProgressRing(progress: model.progress)
-            Text(model.currentStep).mcLabel()
+            ProgressRing(progress: model.progress, active: true)
+            BlurFadeText(text: model.currentStep)
             SecondaryButton(title: L("common.cancel")) { model.cancelScan() }
                 .keyboardShortcut(.cancelAction)
         }
@@ -57,11 +57,13 @@ struct SystemJunkView: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(spacing: 12) {
-                    SectionHeader(label: L("junk.label"), title: L("junk.results.title"), highlight: SizeFormat.string(model.totalSize))
+                    SectionHeader(label: L("junk.label"), title: L("junk.results.title"), highlightBytes: model.totalSize,
+                                  countUp: !model.entranceDone)
                         .padding(.bottom, 8)
+                        .mcReveal(index: 0, animate: !model.entranceDone)
                     if !model.hasFullDiskAccess { FullDiskAccessCard() }
                     ForEach(Array(model.categories.enumerated()), id: \.element.id) { i, cat in
-                        CategoryRow(category: cat, isExpanded: model.expanded.contains(cat.id), index: i,
+                        CategoryRow(category: cat, isExpanded: model.expanded.contains(cat.id), index: i + 1,
                                     animateEntrance: !model.entranceDone,
                                     onToggleCategory: { model.toggleCategory(cat.id) },
                                     onToggleItem: { model.toggleItem(category: cat.id, item: $0) },
@@ -75,8 +77,8 @@ struct SystemJunkView: View {
                 .padding(.horizontal, 32).padding(.top, 44).padding(.bottom, 20)
                 .frame(maxWidth: .infinity)
             }
-            .task { try? await Task.sleep(for: .milliseconds(700)); model.entranceDone = true }
-            actionBar
+            .task { try? await Task.sleep(for: .milliseconds(900)); model.entranceDone = true }
+            actionBar.mcReveal(index: 8, animate: !model.entranceDone)
         }
     }
 
@@ -84,7 +86,7 @@ struct SystemJunkView: View {
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("common.selected")).mcLabel(size: 10)
-                SizeText(bytes: model.selectedSize, font: .mcHeadline(24), gold: true)
+                SizeText(bytes: model.selectedSize, font: .mcHeadline(24), gold: true, animated: true)
             }
             Spacer()
             SecondaryButton(title: L("common.rescan"), icon: "arrow.clockwise") { model.startScan() }
@@ -123,20 +125,20 @@ struct CleanResultView: View {
         ZStack {
             PurpleGlow()
             VStack(spacing: 14) {
-                Image(systemName: "checkmark.circle").font(.system(size: 28, weight: .light)).foregroundStyle(Theme.green)
-                    .accessibilityHidden(true)
-                Text(L("result.freed")).mcLabel()
-                SizeText(bytes: result.freedBytes, font: .mcHeadline(78), gold: true)
+                // Celebration (once): check draws itself + gold ring burst, then the number counts up.
+                DrawCheck(size: 64).padding(.bottom, 4)
+                Text(L("result.freed")).mcLabel().mcReveal(index: 2)
+                CountingSizeText(bytes: result.freedBytes, font: .mcHeadline(78), gold: true, delay: 0.45)
                 Text(L("result.items", result.trashedCount)).font(.system(size: 14)).foregroundStyle(Theme.text)
+                    .mcReveal(index: 4)
                 if showTrashNote { Text(L("result.trashNote")).font(.system(size: 12)).foregroundStyle(Theme.muted)
-                    .multilineTextAlignment(.center).frame(maxWidth: 420) }
+                    .multilineTextAlignment(.center).frame(maxWidth: 420).mcReveal(index: 5) }
                 if problemCount > 0 { problems }
-                SecondaryButton(title: L("common.done"), action: onDone).padding(.top, 10)
+                SecondaryButton(title: L("common.done"), action: onDone).padding(.top, 10).mcReveal(index: 6)
                 if result.freedBytes > 0 {
-                    DonateButton(style: .card).frame(maxWidth: 380).padding(.top, 12)
+                    DonateButton(style: .card).frame(maxWidth: 380).padding(.top, 12).mcReveal(index: 7)
                 }
             }
-            .mcEnter()
         }
     }
 

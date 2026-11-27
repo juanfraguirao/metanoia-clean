@@ -7,6 +7,7 @@ struct DonateButton: View {
     enum Style { case card, compact }
     var style: Style = .card
     @State private var hovering = false
+    @State private var beats = 0
 
     var body: some View {
         if let d = AppConfig.donateURL, let url = URL(string: d) {
@@ -17,7 +18,7 @@ struct DonateButton: View {
                 }
             }
             .buttonStyle(PressableButtonStyle())
-            .onHover { hovering = $0 }
+            .onHover { hovering = $0; if $0 { beats += 1 } }
             .help(L("donate.reason"))
             .accessibilityLabel(L("donate.title"))
             .accessibilityHint(L("donate.reason"))
@@ -29,6 +30,7 @@ struct DonateButton: View {
             Image(systemName: "heart.fill")
                 .font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(Theme.gold)
+                .mcBeat(trigger: beats)
                 .padding(.top, 1)
             VStack(alignment: .leading, spacing: 3) {
                 Text(L("donate.title"))
@@ -57,7 +59,7 @@ struct DonateButton: View {
 
     private var compact: some View {
         HStack(spacing: 6) {
-            Image(systemName: "heart.fill").foregroundStyle(Theme.gold)
+            Image(systemName: "heart.fill").foregroundStyle(Theme.gold).mcBeat(trigger: beats)
             Text(L("donate.short")).foregroundStyle(Theme.text)
         }
         .font(.system(size: 12, weight: .medium))

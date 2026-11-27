@@ -127,6 +127,8 @@ final class LargeFilesModel: ObservableObject {
     @Published private(set) var phase: Phase = .idle
     @Published private(set) var visible: [LargeFile] = []
     @Published private(set) var foundCount = 0
+    /// Entrance choreography already played for the current scan (not persisted across scans).
+    @Published var entranceDone = false
     @Published private(set) var totalSize: Int64 = 0
     @Published private(set) var selectedSize: Int64 = 0
     @Published var selection: Set<URL> = [] { didSet { selectionChanged(from: oldValue) } }
@@ -159,6 +161,7 @@ final class LargeFilesModel: ObservableObject {
         scanTask?.cancel()
         let token = generation.next()
         items = []; index = [:]; visible = []; foundCount = 0; totalSize = 0
+        entranceDone = false
         selection = []; selectedSize = 0
         hasFullDiskAccess = Permissions.hasFullDiskAccess()
         phase = .scanning

@@ -26,6 +26,8 @@ final class DuplicatesModel: ObservableObject {
     @Published private(set) var selectedSize: Int64 = 0
     @Published private(set) var selectedCount = 0
     @Published var expanded: Set<String> = []
+    /// Entrance choreography already played for the current scan.
+    @Published var entranceDone = false
     @Published private(set) var progress = DuplicateProgress(phase: .collecting, done: 0, total: 0)
     @Published private(set) var result: CleanResult?
     @Published private(set) var hasFullDiskAccess = true
@@ -76,6 +78,7 @@ final class DuplicatesModel: ObservableObject {
         scanTask?.cancel()
         let token = generation.next()
         groups = []; expanded = []
+        entranceDone = false
         setSelection([:])
         hasFullDiskAccess = Permissions.hasFullDiskAccess()
         progress = .init(phase: .collecting, done: 0, total: 0)

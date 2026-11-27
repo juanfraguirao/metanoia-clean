@@ -122,14 +122,16 @@ struct MenuBarPanelView: View {
         adapter.markRendered()
         let m = adapter.metrics
         return VStack(spacing: 10) {
-            header
+            header.mcPanelIn(index: 0)
             HStack(alignment: .top, spacing: 10) { diskCard(m); memoryCard(m) }
                 .fixedSize(horizontal: false, vertical: true)
-            if let b = m.battery { batteryCard(b) }
+                .mcPanelIn(index: 1)
+            if let b = m.battery { batteryCard(b).mcPanelIn(index: 2) }
             HStack(alignment: .top, spacing: 10) { cpuCard(m); networkCard(m) }
                 .fixedSize(horizontal: false, vertical: true)
-            drivesCard
-            footer
+                .mcPanelIn(index: 3)
+            drivesCard.mcPanelIn(index: 4)
+            footer.mcPanelIn(index: 5)
         }
         .padding(14)
         .frame(width: 360)
@@ -297,7 +299,10 @@ struct MenuBarPanelView: View {
                 SecondaryButton(title: L("mb.network.test"), icon: "speedometer") { actions.runSpeedTest() }
                 switch actions.speed {
                 case .result(let r):
-                    Text(r.summary).font(.system(size: 11, weight: .medium, design: .monospaced)).monospacedDigit()
+                    CountingNumberText(value: 1, format: { k in
+                        "↓ \(MenuBarSpeedResult.format(r.downMbps * k)) Mbps  ↑ \(MenuBarSpeedResult.format(r.upMbps * k)) Mbps"
+                    })
+                    .font(.system(size: 11, weight: .medium, design: .monospaced)).monospacedDigit()
                         .foregroundStyle(Theme.gold).fixedSize(horizontal: false, vertical: true)
                 case .unavailable:
                     Text(L("mb.network.unavailable")).font(.system(size: 11)).foregroundStyle(Theme.muted).fixedSize(horizontal: false, vertical: true)

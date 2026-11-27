@@ -150,5 +150,6 @@ enum SpaceActions {
         guard !urls.isEmpty else { return }
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(urls.map(\.path).joined(separator: "\n"), forType: .string)
+        ToastCenter.pathCopied()
     }
 }

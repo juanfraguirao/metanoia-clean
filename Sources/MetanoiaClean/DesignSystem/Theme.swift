@@ -79,38 +79,7 @@ extension Animation {
     }
 }
 
-/// Elements enter from scale 0.95 + opacity 0 (never from 0 scale). With Reduce Motion only opacity is kept.
-private struct EnterModifier: ViewModifier {
-    let index: Int
-    let animate: Bool
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var shown: Bool
-
-    init(index: Int, animate: Bool) {
-        self.index = index
-        self.animate = animate
-        _shown = State(initialValue: !animate)
-    }
-
-    func body(content: Content) -> some View {
-        content
-            .opacity(shown ? 1 : 0)
-            .scaleEffect(shown || reduceMotion ? 1 : 0.95)
-            .onAppear {
-                guard !shown else { return }
-                // Stagger 40ms per row, capped so long lists don't drag.
-                let delay = Double(min(index, 8)) * 0.04
-                withAnimation(.mcOut(0.28).delay(delay)) { shown = true }
-            }
-    }
-}
-
-extension View {
-    /// Entrance animation. Pass `animate: false` once the results were already shown (e.g. after navigating back).
-    func mcEnter(index: Int = 0, animate: Bool = true) -> some View {
-        modifier(EnterModifier(index: index, animate: animate))
-    }
-}
+// Entrance helpers (`mcEnter`, `mcReveal`, `Stagger`) live in Motion.swift.
 
 /// Press feedback: scale 0.97 over 0.16s. Pass `focusRadius` to draw a visible keyboard focus ring
 /// (pair it with `.focusEffectDisabled()` on the button so the system ring doesn't double up).

@@ -9,6 +9,8 @@ struct UninstallerView: View {
     @FocusState private var searchFocused: Bool
     @FocusState private var listFocused: Bool
     @State private var highlighted: URL?
+    @Namespace private var tabNS
+    @Namespace private var filterNS
 
     init() {}
 
@@ -71,8 +73,8 @@ struct UninstallerView: View {
                 VStack(spacing: 14) {
                     SectionHeader(label: L("uninst.label"), title: L("uninst.title"), highlight: L("uninst.title.highlight"))
                     HStack(spacing: 8) {
-                        TabChip(title: L("uninst.tab.apps"), isOn: model.tab == .apps) { model.tab = .apps }
-                        TabChip(title: L("uninst.tab.leftovers"), isOn: model.tab == .leftovers) {
+                        TabChip(title: L("uninst.tab.apps"), isOn: model.tab == .apps, ns: tabNS) { model.tab = .apps }
+                        TabChip(title: L("uninst.tab.leftovers"), isOn: model.tab == .leftovers, ns: tabNS) {
                             model.tab = .leftovers
                             model.scanOrphansIfNeeded()
                         }
@@ -131,10 +133,10 @@ struct UninstallerView: View {
     }
 
     @ViewBuilder private var filterChips: some View {
-        TabChip(title: L("uninst.filter.all"), isOn: model.filter == .all) { model.filter = .all }
-        TabChip(title: L("uninst.filter.unused"), isOn: model.filter == .unused) { model.filter = .unused }
-        TabChip(title: L("uninst.filter.large"), isOn: model.filter == .large) { model.filter = .large }
-        TabChip(title: L("uninst.filter.appStore"), isOn: model.filter == .appStore) { model.filter = .appStore }
+        TabChip(title: L("uninst.filter.all"), isOn: model.filter == .all, ns: filterNS) { model.filter = .all }
+        TabChip(title: L("uninst.filter.unused"), isOn: model.filter == .unused, ns: filterNS) { model.filter = .unused }
+        TabChip(title: L("uninst.filter.large"), isOn: model.filter == .large, ns: filterNS) { model.filter = .large }
+        TabChip(title: L("uninst.filter.appStore"), isOn: model.filter == .appStore, ns: filterNS) { model.filter = .appStore }
     }
 
     private var countLabel: some View {
@@ -221,6 +223,7 @@ struct UninstallerView: View {
 private struct TabChip: View {
     let title: String
     let isOn: Bool
+    let ns: Namespace.ID
     let action: () -> Void
     var body: some View {
         Button(action: action) {
@@ -228,9 +231,18 @@ private struct TabChip: View {
                 .foregroundStyle(isOn ? Theme.text : Theme.muted)
                 .lineLimit(1).fixedSize()
                 .padding(.horizontal, 12).padding(.vertical, 6)
-                .background(isOn ? Theme.purple.opacity(0.35) : Color.clear, in: Capsule())
-                .overlay(Capsule().strokeBorder(isOn ? Theme.purple : Theme.line2, lineWidth: 1))
+                .background {
+                    // The highlight slides from the old chip to the new one (spring), scoped to the chips only.
+                    if isOn {
+                        Capsule().fill(Theme.purple.opacity(0.35)).matchedGeometryEffect(id: "highlight", in: ns)
+                    }
+                }
+                .overlay {
+                    Capsule().strokeBorder(Theme.line2, lineWidth: 1)
+                    if isOn { Capsule().strokeBorder(Theme.purple, lineWidth: 1).matchedGeometryEffect(id: "ring", in: ns) }
+                }
                 .contentShape(Capsule())
+                .animation(.mcSpringQuick, value: isOn)
         }
         .buttonStyle(PressableButtonStyle())
     }
@@ -268,6 +280,7 @@ private func lastUsedText(_ date: Date?) -> String {
 private func copyToPasteboard(_ text: String) {
     NSPasteboard.general.clearContents()
     NSPasteboard.general.setString(text, forType: .string)
+    ToastCenter.pathCopied()
 }
 
 private struct AppRow: View {
@@ -324,6 +337,7 @@ private struct AppDetailView: View {
                         SecondaryButton(title: L("uninst.back"), icon: "chevron.left") { model.backToList() }
                         Spacer()
                     }
+                    .mcReveal(index: 0)
                     GlassCard {
                         HStack(spacing: 16) {
                             AppIcon(path: app.url.path, size: 56)
@@ -333,9 +347,10 @@ private struct AppDetailView: View {
                                     .font(.mcLabel(10.5)).foregroundStyle(Theme.muted).lineLimit(1).truncationMode(.middle)
                             }
                             Spacer()
-                            SizeText(bytes: app.size, font: .mcHeadline(24), gold: true)
+                            CountingSizeText(bytes: app.size, font: .mcHeadline(24), gold: true, delay: 0.1)
                         }
                     }
+                    .mcEnter(index: 1)
                     if model.appIsRunning { runningBanner }
                     if app.isRootOwned || app.isAppStore {
                         GlassCard {
@@ -346,11 +361,11 @@ private struct AppDetailView: View {
                             }
                         }
                     }
-                    leftoversSection
+                    leftoversSection.mcReveal(index: 3)
                 }
                 .padding(.horizontal, 32).padding(.top, 44).padding(.bottom, 20)
             }
-            actionBar
+            actionBar.mcReveal(index: 8)
         }
     }
 
@@ -397,7 +412,7 @@ private struct AppDetailView: View {
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("uninst.willFree")).mcLabel(size: 9.5)
-                SizeText(bytes: model.uninstallSize, font: .mcHeadline(24), gold: true)
+                SizeText(bytes: model.uninstallSize, font: .mcHeadline(24), gold: true, animated: true)
             }
             Spacer()
             PrimaryButton(title: L("uninst.uninstall"), icon: "trash", style: .gradient,
@@ -487,7 +502,7 @@ private struct OrphansView: View {
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("common.selected")).mcLabel(size: 9.5)
-                SizeText(bytes: model.orphansSize, font: .mcHeadline(24), gold: true)
+                SizeText(bytes: model.orphansSize, font: .mcHeadline(24), gold: true, animated: true)
             }
             Spacer()
             SecondaryButton(title: L("common.rescan"), icon: "arrow.clockwise") { model.scanOrphans() }

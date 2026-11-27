@@ -68,10 +68,11 @@ struct LargeFilesView: View {
         VStack(spacing: 0) {
             VStack(spacing: 12) {
                 SectionHeader(label: L("large.label"), title: L("large.results.title"),
-                              highlight: SizeFormat.string(model.totalSize))
+                              highlightBytes: model.totalSize, countUp: !model.entranceDone, countKey: "large.total")
+                    .mcReveal(index: 0, animate: !model.entranceDone)
                 if !model.hasFullDiskAccess { FullDiskAccessCard() }
                 if model.phase == .scanning { scanStatus }
-                filters
+                filters.mcReveal(index: 1, animate: !model.entranceDone)
             }
             .padding(.horizontal, 32).padding(.top, 44).padding(.bottom, 12)
 
@@ -81,9 +82,11 @@ struct LargeFilesView: View {
             } else {
                 fileTable
                     .padding(.horizontal, 32).padding(.bottom, 14)
+                    .mcReveal(index: 3, animate: !model.entranceDone)
             }
-            actionBar
+            actionBar.mcReveal(index: 8, animate: !model.entranceDone)
         }
+        .task { try? await Task.sleep(for: .milliseconds(900)); model.entranceDone = true }
         .focusedSceneValue(\.scanAction, model.phase == .scanning ? nil : { model.startScan() })
         .focusedSceneValue(\.stopAction, model.phase == .scanning ? { model.cancelScan() } : nil)
         .focusedSceneValue(\.trashSelectionAction, model.selection.isEmpty ? nil : { confirming = true })
@@ -224,6 +227,7 @@ struct LargeFilesView: View {
             .background(on ? Theme.purple : Color.clear, in: Capsule())
             .overlay(Capsule().strokeBorder(on ? Theme.purple : Theme.line2, lineWidth: 1))
             .contentShape(Capsule())
+            .animation(.mcOut(0.16), value: on)
         }
         .buttonStyle(PressableButtonStyle())
     }
@@ -233,7 +237,7 @@ struct LargeFilesView: View {
     private var selectedLabel: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(L("common.selected")).mcLabel(size: 9.5)
-            SizeText(bytes: model.selectedSize, font: .mcHeadline(24), gold: true)
+            SizeText(bytes: model.selectedSize, font: .mcHeadline(24), gold: true, animated: true)
         }
     }
 

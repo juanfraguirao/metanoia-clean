@@ -18,7 +18,13 @@ Add more files in the same folder as needed. `RootView` already routes to them.
 - Single main window: `Window(AppConfig.appName, id: "main")`. To show it use `@Environment(\.openWindow)` → `openWindow(id: "main")` + `NSApp.activate()`. Dark appearance is forced app-wide via `NSApp.appearance` (no `.preferredColorScheme` needed).
 - Scans have ONE owner (the model): starting a scan cancels the previous one and bumps a `generation` token; stale tasks must check it before writing state (see `SystemJunkModel`).
 - Plurals: count strings go in `Resources/<lang>.lproj/Localizable.stringsdict` (`%#@count@`, one/other), not in `.strings`. `L("key", n)` resolves them. `scripts/check-strings.sh` checks key parity (including stringsdict) and that `%` specifiers match between en and es.
-- Motion: `Animation.mcOut(0.25)`, `PressableButtonStyle`, `.mcEnter(index:animate:)` (scale 0.95 + opacity, stagger 40ms, first appearance only), progress = linear. Respect Reduce Motion.
+- Motion: everything lives in `DesignSystem/Motion.swift` (+ `Animation.mcOut` / `PressableButtonStyle` in `Theme.swift`). Ask "how often is this seen?": nothing animates on sidebar/keyboard actions; delight is for scan start, results, done, empty states. Strong ease-out `mcOut` for enter/feedback, `mcInOut` for on-screen movement, `mcSpring`/`mcSpringQuick` for interruptible morphs, linear only for progress. Only transform/opacity/blur<=8; always respect `accessibilityReduceMotion` (fades stay, movement/scale/loops go).
+  - Entrances: `.mcEnter(index:animate:)` (cards, scale 0.95) and `.mcReveal(index:animate:)` (headers/bars, 8pt rise) with `Stagger.delay(i)` (non-uniform, capped at 8 slots). Pass `animate: !model.entranceDone` so they play only on the first appearance of results (models: SmartScan, SystemJunk, LargeFiles, Duplicates, Privacy, Uninstaller).
+  - Numbers: `CountingSizeText` (0 -> value, 0.9 s; `countUp:false`, `delay:`, `memoryKey:` to avoid replays), `CountingNumberText`, `SectionHeader(highlightBytes:countUp:countKey:)`; live totals use `SizeText(animated: true)` / `.mcNumeric(value)` (numericText, 0.25 s; no chart animation).
+  - Loops only while active: `BreathingGlow` (idle hero), `ProgressRing(active: true)` (scanning sweep + pulse), both paused when the window is inactive or Reduce Motion is on. `BlurFadeText` for step labels.
+  - Done: `DrawCheck` (stroke draw + gold ring burst + <=14-dot particle burst that removes itself); `CleanResultView` uses it.
+  - Small pieces: `GlassCard(hoverLift: true)` / `.mcHoverLift`, `.mcDisclosureItem(index:)` (first 8 rows only), `.mcSheetIn()` (ConfirmSheet), `.mcFloatIn()` (EmptyState icon), `.mcBeat(trigger:)` (Donate heart), `.mcPanelIn(index:)` (menu bar panel).
+  - Toasts: `ToastCenter` (`.mcToastHost()` installed in `RootView`); call `ToastCenter.post(msg)`, `.pathCopied()`, `.settingsOpened()`, `.movedToTrash(n)` from anywhere. Use it for every Copy Path action.
 
 ## Core API
 ```swift

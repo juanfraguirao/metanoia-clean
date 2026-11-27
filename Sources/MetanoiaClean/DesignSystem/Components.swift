@@ -8,16 +8,22 @@ import AppKit
 struct GlassCard<Content: View>: View {
     var padding: CGFloat = 18
     var material = false
+    /// Pointer hover: lifts 2 pt and brightens the border (160 ms ease-out). Off by default.
+    var hoverLift = false
     @ViewBuilder var content: () -> Content
+    @State private var hovering = false
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: Theme.cornerRadius, style: .continuous)
         content()
             .padding(padding)
             .background {
-                if material { shape.fill(.ultraThinMaterial) } else { shape.fill(Color.white.opacity(0.035)) }
+                if material { shape.fill(.ultraThinMaterial) } else { shape.fill(Color.white.opacity(hovering ? 0.05 : 0.035)) }
             }
-            .overlay(shape.strokeBorder(Theme.line, lineWidth: 1))
+            .overlay(shape.strokeBorder(hovering ? Theme.line2 : Theme.line, lineWidth: 1))
+            .mcHoverLift(hovering, lift: 2)
+            .animation(.mcOut(0.16), value: hovering)
+            .onHover { if hoverLift { hovering = $0 } }
     }
 }
 
@@ -36,13 +42,23 @@ struct SectionHeader: View {
     let label: String
     let title: String
     var highlight: String? = nil
+    /// Highlight as a size that counts up (instead of a fixed string). `countUp: false` on revisits.
+    var highlightBytes: Int64? = nil
+    var countUp = true
+    /// Remembers the last count so a revisit does not count up again.
+    var countKey: String? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(label).mcLabel()
             HStack(spacing: 8) {
                 Text(title).mcHeadline(size: 34)
-                if let highlight { Text(highlight).font(.mcHeadline(34)).tracking(-0.7).gradientFill() }
+                if let highlightBytes {
+                    CountingSizeText(bytes: highlightBytes, font: .mcHeadline(34), gradient: true, countUp: countUp, memoryKey: countKey)
+                        .tracking(-0.7)
+                } else if let highlight {
+                    Text(highlight).font(.mcHeadline(34)).tracking(-0.7).gradientFill()
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -62,26 +78,36 @@ struct SizeText: View {
     var font: Font = .system(size: 13, weight: .medium, design: .monospaced)
     /// Gold + gradient-free highlight for "freed space" numbers.
     var gold = false
+    /// Live totals (selection changes): digits roll with a quick `.numericText` transition.
+    var animated = false
 
     var body: some View {
-        Text(SizeFormat.string(bytes))
+        let text = Text(SizeFormat.string(bytes))
             .font(font)
             .monospacedDigit()
             .foregroundStyle(gold ? Theme.gold : Theme.text)
+        if animated { text.mcNumeric(bytes, duration: 0.2) } else { text }
     }
 }
 
 // MARK: ProgressRing
 
 /// Progress ring. Linear motion (it's a progress indicator, not a UI transition).
+/// `active: true` (while scanning) adds a soft rotating sweep and a pulsing glow; both stop with
+/// Reduce Motion, when the window is not active, or when the scan ends.
 struct ProgressRing: View {
     var progress: Double
     var lineWidth: CGFloat = 10
     var size: CGFloat = 150
+    var active = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
+        let animating = active && !reduceMotion && scenePhase == .active
         ZStack {
             Circle().stroke(Theme.line2.opacity(0.5), lineWidth: lineWidth)
+            if active { sweep(animating: animating) }
             Circle()
                 .trim(from: 0, to: max(0.001, min(1, progress)))
                 .stroke(AngularGradient(colors: [Theme.gold, Theme.purple, Theme.gold], center: .center),
@@ -90,6 +116,28 @@ struct ProgressRing: View {
                 .animation(.linear(duration: 0.2), value: progress)
         }
         .frame(width: size, height: size)
+    }
+
+    /// Comet-like gradient arc orbiting the ring (linear, constant motion) + a breathing glow.
+    private func sweep(animating: Bool) -> some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !animating)) { ctx in
+            let t = ctx.date.timeIntervalSinceReferenceDate
+            let pulse = animating ? (1 - cos(t * 2 * .pi / 2)) / 2 : 0.5
+            ZStack {
+                Circle()
+                    .stroke(Theme.purple.opacity(0.10 + 0.14 * pulse), lineWidth: lineWidth + 14)
+                    .blur(radius: 8)
+                Circle()
+                    .trim(from: 0, to: 0.18)
+                    .stroke(AngularGradient(gradient: Gradient(stops: [.init(color: .clear, location: 0),
+                                                                       .init(color: Theme.gold.opacity(0.55), location: 0.18)]),
+                                            center: .center),
+                            style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                    .rotationEffect(.degrees(animating ? (t * 140).truncatingRemainder(dividingBy: 360) : 0))
+                    .opacity(animating ? 1 : 0)
+            }
+        }
+        .allowsHitTesting(false)
     }
 }
 
@@ -104,7 +152,7 @@ struct EmptyState: View {
 
     var body: some View {
         VStack(spacing: 14) {
-            Image(systemName: icon).font(.system(size: 38, weight: .light)).gradientFill()
+            Image(systemName: icon).font(.system(size: 38, weight: .light)).gradientFill().mcFloatIn()
             Text(title).mcHeadline(size: 24)
             Text(message).font(.system(size: 13)).foregroundStyle(Theme.muted)
                 .multilineTextAlignment(.center).frame(maxWidth: 380)
@@ -167,7 +215,7 @@ struct CategoryRow: View {
     let onToggleExpanded: () -> Void
 
     var body: some View {
-        GlassCard(padding: 0) {
+        GlassCard(padding: 0, hoverLift: true) {
             VStack(spacing: 0) {
                 HStack(spacing: 14) {
                     CheckBox(state: category.selectionState, label: L(category.titleKey), action: onToggleCategory)
@@ -185,7 +233,7 @@ struct CategoryRow: View {
                         Image(systemName: "chevron.right")
                             .font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.muted)
                             .rotationEffect(.degrees(isExpanded ? 90 : 0))
-                            .animation(.mcOut(0.2), value: isExpanded)
+                            .animation(.mcSpringQuick, value: isExpanded)
                             .frame(width: 24, height: 24).contentShape(Rectangle())
                     }
                     .buttonStyle(PressableButtonStyle(focusRadius: 6))
@@ -205,8 +253,9 @@ struct CategoryRow: View {
                 if isExpanded {
                     Divider().overlay(Theme.line)
                     LazyVStack(spacing: 0) {
-                        ForEach(category.items.prefix(200)) { item in
+                        ForEach(Array(category.items.prefix(200).enumerated()), id: \.element.id) { i, item in
                             ItemRow(item: item, onToggle: { onToggleItem(item) })
+                                .mcDisclosureItem(index: i)
                         }
                         if category.items.count > 200 {
                             Text(L("common.moreItems", category.items.count - 200))
@@ -229,6 +278,7 @@ struct ItemRow: View {
     private func copyPath() {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(item.url.path, forType: .string)
+        ToastCenter.pathCopied()
     }
 
     var body: some View {
@@ -310,6 +360,7 @@ struct ConfirmSheet: View {
         }
         .padding(30)
         .frame(width: 440)
+        .mcSheetIn()
         .background(Theme.canvas)
     }
 }
@@ -343,7 +394,10 @@ struct FullDiskAccessCard: View {
                                 .multilineTextAlignment(.center).frame(maxWidth: 90)
                         }
                         VStack(alignment: .trailing, spacing: 8) {
-                            SecondaryButton(title: L("fda.open"), icon: "gearshape") { Permissions.openFullDiskAccessSettings() }
+                            SecondaryButton(title: L("fda.open"), icon: "gearshape") {
+                                Permissions.openFullDiskAccessSettings()
+                                ToastCenter.settingsOpened()
+                            }
                             SecondaryButton(title: L("fda.relaunch"), icon: "arrow.clockwise") { Permissions.relaunch() }
                         }
                     }

@@ -63,7 +63,7 @@ struct TrashView: View {
         } else {
             VStack(spacing: 16) {
                 Text(L("trash.label")).mcLabel()
-                SizeText(bytes: model.snapshot.size, font: .mcHeadline(78), gold: true)
+                CountingSizeText(bytes: model.snapshot.size, font: .mcHeadline(78), gold: true, memoryKey: "trash.size")
                 Text(L("trash.items", model.snapshot.itemCount)).font(.system(size: 14))
                 HStack(spacing: 10) {
                     SecondaryButton(title: L("common.rescan"), icon: "arrow.clockwise") { model.startScan() }
