@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>large.scanning</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Escaneando… 1 archivo encontrado</string>
+			<key>many</key>
+			<string>Escaneando… %lld archivos encontrados</string>
+			<key>other</key>
+			<string>Escaneando… %lld archivos encontrados</string>
+		</dict>
+	</dict>
+	<key>large.confirm.message</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 archivo se moverá a la Papelera. Podrás restaurarlo desde ahí hasta que la vacíes.</string>
+			<key>many</key>
+			<string>%lld archivos se moverán a la Papelera. Podrás restaurarlos desde ahí hasta que la vacíes.</string>
+			<key>other</key>
+			<string>%lld archivos se moverán a la Papelera. Podrás restaurarlos desde ahí hasta que la vacíes.</string>
+		</dict>
+	</dict>
+	<key>lens.confirm.message</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 elemento se moverá a la Papelera. Podrás restaurarlo desde ahí hasta que la vacíes.</string>
+			<key>many</key>
+			<string>%lld elementos se moverán a la Papelera. Podrás restaurarlos desde ahí hasta que la vacíes.</string>
+			<key>other</key>
+			<string>%lld elementos se moverán a la Papelera. Podrás restaurarlos desde ahí hasta que la vacíes.</string>
+		</dict>
+	</dict>
+	<key>lens.smaller</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 elemento más pequeño</string>
+			<key>many</key>
+			<string>%lld elementos más pequeños</string>
+			<key>other</key>
+			<string>%lld elementos más pequeños</string>
+		</dict>
+	</dict>
+	<key>dup.summary</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 grupo de archivos idénticos</string>
+			<key>many</key>
+			<string>%lld grupos de archivos idénticos</string>
+			<key>other</key>
+			<string>%lld grupos de archivos idénticos</string>
+		</dict>
+	</dict>
+	<key>dup.copies</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 copia</string>
+			<key>many</key>
+			<string>%lld copias</string>
+			<key>other</key>
+			<string>%lld copias</string>
+		</dict>
+	</dict>
+	<key>dup.confirm.message</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>1 archivo duplicado se moverá a la Papelera. Una copia se queda donde está.</string>
+			<key>many</key>
+			<string>%lld archivos duplicados se moverán a la Papelera. Una copia de cada uno se queda donde está.</string>
+			<key>other</key>
+			<string>%lld archivos duplicados se moverán a la Papelera. Una copia de cada uno se queda donde está.</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

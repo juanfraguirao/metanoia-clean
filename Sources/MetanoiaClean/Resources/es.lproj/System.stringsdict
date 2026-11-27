@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>privacy.confirm.message</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld elemento se moverá a la Papelera. Es posible que se cierre tu sesión en algunos sitios y tu historial desaparecerá.</string>
+			<key>many</key>
+			<string>%lld elementos se moverán a la Papelera. Es posible que se cierre tu sesión en algunos sitios y tu historial desaparecerá.</string>
+			<key>other</key>
+			<string>%lld elementos se moverán a la Papelera. Es posible que se cierre tu sesión en algunos sitios y tu historial desaparecerá.</string>
+		</dict>
+	</dict>
+	<key>maint.confirm.message</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Se ejecutará %lld tarea.</string>
+			<key>many</key>
+			<string>%lld tareas se ejecutarán una tras otra.</string>
+			<key>other</key>
+			<string>%lld tareas se ejecutarán una tras otra.</string>
+		</dict>
+	</dict>
+	<key>maint.confirm.admin</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Se ejecutará %lld tarea. macOS te pedirá tu contraseña.</string>
+			<key>many</key>
+			<string>%lld tareas se ejecutarán una tras otra. macOS te pedirá tu contraseña para algunas.</string>
+			<key>other</key>
+			<string>%lld tareas se ejecutarán una tras otra. macOS te pedirá tu contraseña para algunas.</string>
+		</dict>
+	</dict>
+	<key>maint.thinSnapshots.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Instantánea local encontrada: %lld</string>
+			<key>many</key>
+			<string>Instantáneas locales encontradas: %lld</string>
+			<key>other</key>
+			<string>Instantáneas locales encontradas: %lld</string>
+		</dict>
+	</dict>
+	<key>monitor.cores</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld núcleo</string>
+			<key>many</key>
+			<string>%lld núcleos</string>
+			<key>other</key>
+			<string>%lld núcleos</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,56 @@
+/* Menu bar panel strings */
+
+"mb.header.title" = "Mac status";
+"mb.status.notScanned" = "Not scanned yet. Run Smart Scan";
+"mb.status.good" = "Your Mac is in good shape";
+"mb.status.junk" = "%@ of junk found";
+
+"mb.disk.title" = "Disk";
+"mb.disk.name" = "Macintosh HD";
+"mb.disk.available" = "available of %@";
+"mb.disk.freeUp" = "Free up";
+
+"mb.memory.title" = "Memory";
+"mb.memory.pressure" = "Memory pressure";
+"mb.memory.used" = "%@ of %@ used";
+"mb.memory.optimize" = "Optimize";
+"mb.memory.optimizing" = "Optimizing…";
+"mb.memory.freed" = "Freed %@";
+"mb.memory.done" = "Done";
+"mb.memory.failed" = "Couldn't optimize";
+
+"mb.battery.title" = "Battery";
+"mb.battery.charging" = "Charging";
+"mb.battery.pluggedIn" = "Plugged in";
+"mb.battery.onBattery" = "On battery";
+"mb.battery.untilFull" = "%@ until full";
+"mb.battery.remaining" = "%@ remaining";
+"mb.battery.calculating" = "Calculating time remaining…";
+"mb.battery.calculating.ac" = "Not charging";
+"mb.time.hm" = "%1$lld h %2$lld min";
+"mb.time.m" = "%lld min";
+
+"mb.cpu.title" = "Processor";
+"mb.cpu.top" = "Top: %@";
+
+"mb.network.title" = "Network";
+"mb.network.connected" = "Wi-Fi connected";
+"mb.network.disconnected" = "Wi-Fi disconnected";
+"mb.network.test" = "Test speed";
+"mb.network.testing" = "Testing…";
+"mb.network.cancel" = "Cancel";
+"mb.network.unavailable" = "Speed test isn't available on this Mac.";
+"mb.network.failed" = "Couldn't measure your speed. Check your connection and try again.";
+
+"mb.drives.title" = "External drives";
+"mb.drives.empty" = "No external drives connected";
+"mb.drives.free" = "%1$@ free of %2$@";
+"mb.drives.eject" = "Eject";
+"mb.eject.busy" = "Couldn't eject “%@”: something is still using it. Close its files and try again.";
+"mb.eject.failed" = "Couldn't eject “%@”.";
+
+"mb.footer.open" = "Open Metanoia Clean";
+"mb.footer.settings" = "Settings";
+"mb.footer.quit" = "Quit Metanoia Clean";
+"mb.footer.madeBy" = "Made by";
+"mb.footer.studio" = "Studio Metanoia";

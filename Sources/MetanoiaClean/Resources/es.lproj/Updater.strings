@@ -1,0 +1,26 @@
+/* Updater strings */
+
+"update.title" = "Hay una versión nueva disponible";
+"update.required.title" = "Necesitas actualizar para seguir usando Metanoia Clean";
+"update.required.message" = "Esta versión ya no es compatible. Actualiza para continuar.";
+"update.noNotes" = "Sin notas de la versión.";
+"update.now" = "Actualizar ahora";
+"update.later" = "Más tarde";
+"update.quit" = "Salir";
+"update.viewOnGitHub" = "Ver en GitHub";
+"update.check" = "Buscar actualizaciones…";
+"update.menu" = "Buscar actualizaciones…";
+"update.downloading" = "Descargando %@ de %@";
+"update.downloading.unknown" = "Descargando %@";
+"update.installing" = "Verificando e instalando…";
+"update.verifyFailed" = "No se pudo verificar la descarga. No se instaló nada.";
+"update.installFailed" = "No se pudo instalar la actualización. Puedes descargarla desde GitHub.";
+"update.manual" = "No se puede escribir en esta carpeta. Se abrió la imagen de disco: arrastra Metanoia Clean a Aplicaciones.";
+"update.viewOnly" = "Esta copia no puede actualizarse sola. Descarga la nueva versión desde GitHub.";
+"update.upToDate.title" = "Estás al día";
+"update.upToDate.message" = "Metanoia Clean %@ es la versión más reciente.";
+"update.error.title" = "No se pudo buscar actualizaciones";
+"update.error.message" = "Revisa tu conexión a internet e inténtalo más tarde.";
+"update.settings.title" = "Actualizaciones";
+"update.settings.auto" = "Buscar actualizaciones automáticamente";
+"update.settings.version" = "Versión actual: %@";

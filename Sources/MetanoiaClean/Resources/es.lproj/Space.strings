@@ -1,0 +1,75 @@
+/* Space module strings */
+
+/* Large & Old Files */
+"large.label" = "Archivos grandes y viejos";
+"large.title" = "Encuentra lo que ocupa";
+"large.title.highlight" = "más espacio";
+"large.intro" = "Metanoia Clean revisa tu carpeta personal en busca de archivos pesados que quizá ya olvidaste. No se selecciona nada por ti y no se borra nada sin tu confirmación.";
+"large.threshold" = "Tamaño mínimo";
+"large.results.title" = "Archivos grandes:";
+"large.search" = "Buscar por nombre o carpeta";
+"large.older" = "Más de 1 año sin usar";
+"large.kind.video" = "Video";
+"large.kind.archive" = "Archivo comprimido";
+"large.kind.diskImage" = "Imagen de disco";
+"large.kind.installer" = "Instalador";
+"large.kind.other" = "Otros";
+"large.quickLook" = "Vista rápida";
+"large.clearSelection" = "Quitar selección";
+"large.moveToTrash" = "Mover a la Papelera";
+"large.confirm.title" = "¿Mover a la Papelera?";
+"large.empty.title" = "No hay nada grande que mostrar";
+"large.empty.message" = "Ningún archivo coincide con estos filtros. Prueba con un tamaño mínimo menor o quita los filtros.";
+
+/* Space Lens */
+"lens.label" = "Lupa de espacio";
+"lens.title" = "Mira a dónde se va";
+"lens.title.highlight" = "tu espacio";
+"lens.root.home" = "Inicio";
+"lens.root.volume" = "Macintosh HD";
+"lens.root.choose" = "Elegir carpeta…";
+"lens.back" = "Subir un nivel (Esc)";
+"lens.capacity" = "%@ usados de %@ · %@ libres";
+"lens.free" = "Espacio libre";
+"lens.other" = "Sistema y otros";
+"lens.protected" = "Protegido: Metanoia Clean no lo moverá a la Papelera";
+"lens.moveToTrash" = "Mover a la Papelera";
+"lens.confirm.title" = "¿Mover a la Papelera?";
+"lens.denied.title" = "No se puede leer esta carpeta";
+"lens.denied.message" = "macOS no deja que Metanoia Clean mire dentro. Da acceso total al disco e inténtalo de nuevo.";
+"lens.empty.title" = "Esta carpeta está vacía";
+"lens.empty.message" = "No hay nada que mostrar aquí.";
+
+/* Duplicates */
+"dup.label" = "Duplicados";
+"dup.title" = "Encuentra copias";
+"dup.title.highlight" = "idénticas";
+"dup.intro" = "Elige las carpetas que quieres revisar. Los archivos se comparan por su contenido, así que solo aparecen copias exactas y siempre te quedas con al menos una de cada una.";
+"dup.folders" = "Carpetas a revisar";
+"dup.addFolder" = "Agregar carpeta";
+"dup.includeSmall" = "Incluir archivos de menos de 1 MB";
+"dup.phase.collecting" = "Listando archivos…";
+"dup.phase.quick" = "Revisión rápida: %lld de %lld";
+"dup.phase.full" = "Comparando contenido: %lld de %lld";
+"dup.results.title" = "Puedes liberar";
+"dup.empty.title" = "No se encontraron duplicados";
+"dup.empty.message" = "Estas carpetas no tienen archivos idénticos. Prueba agregando más carpetas.";
+"dup.wasted" = "Desperdiciado";
+"dup.keepOne" = "Debes conservar al menos una copia";
+"dup.smartSelect" = "Selección inteligente";
+"dup.moveToTrash" = "Mover a la Papelera";
+"dup.confirm.title" = "¿Mover a la Papelera?";
+
+/* Space v2 */
+"large.col.name" = "Nombre";
+"large.col.folder" = "Carpeta";
+"large.col.kind" = "Tipo";
+"large.col.lastUsed" = "Último uso";
+"large.col.size" = "Tamaño";
+"large.copyPath" = "Copiar ruta";
+"large.moveToTrashMenu" = "Mover a la Papelera…";
+"lens.open" = "Abrir";
+"lens.moveToTrashMenu" = "Mover a la Papelera…";
+"dup.dropHint" = "También puedes arrastrar carpetas aquí.";
+"dup.keepThis" = "Conservar esta y seleccionar las demás";
+"dup.each" = "%@ cada una";

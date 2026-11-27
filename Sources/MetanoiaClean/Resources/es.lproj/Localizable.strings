@@ -1,0 +1,148 @@
+/* Sidebar */
+"sidebar.smartScan" = "Análisis inteligente";
+"sidebar.systemJunk" = "Basura del sistema";
+"sidebar.trash" = "Papelera";
+"sidebar.largeFiles" = "Archivos grandes y viejos";
+"sidebar.spaceLens" = "Mapa de espacio";
+"sidebar.duplicates" = "Duplicados";
+"sidebar.uninstaller" = "Desinstalador";
+"sidebar.loginItems" = "Ítems de inicio";
+"sidebar.privacy" = "Privacidad";
+"sidebar.maintenance" = "Mantenimiento";
+"sidebar.monitor" = "Monitor";
+"sidebar.madeBy" = "Hecho por";
+"group.cleanup" = "Limpieza";
+"group.space" = "Espacio";
+"group.apps" = "Apps";
+"group.protection" = "Protección";
+"group.speed" = "Velocidad";
+
+/* Common */
+"common.scan" = "Analizar";
+"common.rescan" = "Analizar de nuevo";
+"common.cancel" = "Cancelar";
+"common.clean" = "Limpiar";
+"common.cleaning" = "Limpiando…";
+"common.done" = "Listo";
+"common.review" = "Revisar";
+"common.open" = "Abrir";
+"common.selected" = "Seleccionado";
+"common.donate" = "Donar";
+"common.comingSoon" = "Este módulo llegará pronto.";
+"common.showItems" = "Mostrar elementos";
+"common.revealInFinder" = "Mostrar en el Finder";
+"scan.starting" = "Iniciando…";
+"scan.scanning" = "Analizando: %@";
+
+/* Full Disk Access */
+"fda.title" = "Da acceso total al disco para un análisis más profundo";
+"fda.message" = "Metanoia Clean no puede leer algunas carpetas protegidas (como la Papelera o Safari). Concede el acceso total al disco en Configuración del Sistema y vuelve a analizar. Tus datos nunca salen de tu Mac.";
+"fda.open" = "Abrir Configuración del Sistema";
+
+/* System Junk */
+"junk.label" = "Limpieza";
+"junk.title" = "Basura del";
+"junk.title.highlight" = "sistema";
+"junk.intro" = "Encuentra cachés, registros y sobras que puedes quitar sin riesgo. Tú revisas todo antes de limpiar nada.";
+"junk.results.title" = "Basura encontrada";
+"junk.empty.title" = "No hay nada que limpiar";
+"junk.empty.message" = "Tu Mac ya está en orden.";
+"junk.userCaches" = "Cachés de usuario";
+"junk.userCaches.sub" = "Archivos temporales que las apps vuelven a crear cuando los necesitan";
+"junk.userLogs" = "Registros de usuario";
+"junk.userLogs.sub" = "Archivos de registro viejos de apps y del sistema";
+"junk.xcode" = "Basura de Xcode";
+"junk.xcode.sub" = "DerivedData, soporte de dispositivos, cachés del simulador, archivos";
+"junk.devCaches" = "Cachés de desarrollo";
+"junk.devCaches.sub" = "npm, yarn, pnpm, pip, Homebrew, CocoaPods, Gradle";
+"junk.browsers" = "Cachés de navegadores";
+"junk.browsers.sub" = "Solo cachés. Nunca se toca tu historial ni tus cookies";
+"junk.mail" = "Descargas de Mail";
+"junk.mail.sub" = "Adjuntos que Mail guardó en tu Mac";
+"junk.iosUpdates" = "Actualizaciones viejas de iOS/iPadOS";
+"junk.iosUpdates.sub" = "Firmware descargado que ya no necesitas";
+"junk.appIsOpen" = "La app está abierta";
+"junk.notSelectedByDefault" = "No se selecciona por defecto";
+"junk.confirm.title" = "¿Limpiar lo seleccionado?";
+
+/* Results */
+"result.freed" = "Espacio liberado";
+"result.trashNote" = "Vacía la Papelera para recuperar el espacio de verdad.";
+
+/* Trash */
+"trash.label" = "En la Papelera";
+"trash.title" = "Papelera";
+"trash.intro" = "Mira cuánto espacio ocupa tu Papelera y vacíala cuando quieras.";
+"trash.check" = "Revisar Papelera";
+"trash.scanning" = "Leyendo la Papelera…";
+"trash.empty" = "Vaciar Papelera";
+"trash.emptying" = "Vaciando la Papelera…";
+"trash.openFinder" = "Abrir en el Finder";
+"trash.empty.title" = "La Papelera está vacía";
+"trash.empty.message" = "Aquí no hay nada que quitar.";
+"trash.confirm.title" = "¿Vaciar la Papelera?";
+"trash.confirm.message" = "Esto borra para siempre todo lo que hay en la Papelera. No se puede deshacer.";
+
+/* Smart Scan */
+"smart.label" = "Análisis inteligente";
+"smart.title" = "Un Mac más ligero,";
+"smart.title.highlight" = "con un toque";
+"smart.intro" = "Analiza la basura y la Papelera en paralelo y te muestra qué es seguro limpiar. No se borra nada sin tu confirmación.";
+"smart.results.title" = "Listo para liberar";
+"smart.junk.detail" = "%@ seleccionados como seguros de limpiar";
+"smart.trash.needsAccess" = "Requiere acceso total al disco";
+"smart.large.value" = "Explorar";
+"smart.large.detail" = "Encuentra los archivos grandes y viejos que ocupan espacio.";
+"smart.clean" = "Limpiar %@";
+"smart.safeNote" = "Solo se limpian elementos seguros ya seleccionados. La Papelera nunca se vacía sola.";
+
+/* About */
+"about.menu" = "Acerca de Metanoia Clean";
+"about.version" = "Versión %@";
+"about.tagline" = "Limpiador de Mac gratuito y de código abierto.";
+"about.license" = "Licencia MIT";
+"about.studio" = "Visitar Studio Metanoia";
+"about.copyright" = "© 2026 Studio Metanoia";
+
+/* Settings */
+"settings.placeholder" = "Los ajustes llegarán pronto.";
+
+"fda.relaunchHint" = "Después de activarlo, reabre la app para que macOS lo aplique.";
+"fda.relaunch" = "Reabrir app";
+
+/* Los plurales viven en Localizable.stringsdict: common.itemsCount, common.moreItems, junk/smart.confirm.message, result.items, result.problems, trash.items */
+
+/* Menús */
+"menu.scan" = "Análisis";
+"menu.scan.run" = "Analizar / Analizar de nuevo";
+"menu.scan.stop" = "Detener";
+"menu.trashSelection" = "Mover selección a la Papelera…";
+"menu.emptyTrash" = "Vaciar la Papelera…";
+"menu.go" = "Ir";
+"menu.help.github" = "Metanoia Clean en GitHub";
+"menubar.settings" = "Ajustes…";
+"menubar.quit" = "Salir de Metanoia Clean";
+
+/* Accesibilidad y menús contextuales */
+"a11y.checked" = "Seleccionado";
+"a11y.unchecked" = "No seleccionado";
+"a11y.mixed" = "Parcialmente seleccionado";
+"a11y.expanded" = "Expandido";
+"a11y.collapsed" = "Contraído";
+"common.copyPath" = "Copiar ruta";
+"common.select" = "Seleccionar";
+"common.deselect" = "Deseleccionar";
+"common.toggleAll" = "Seleccionar o deseleccionar todo";
+
+/* Acceso total al disco */
+"fda.dragHint" = "Arrastra el ícono a la lista";
+
+/* Resultados */
+"result.skipped.reason" = "Protegido por las reglas de seguridad";
+
+/* Ajustes */
+"settings.section.menuBar" = "Barra de menús";
+
+"donate.title" = "Apoya a Studio Metanoia";
+"donate.reason" = "Metanoia Clean es gratis. Tu donación nos ayuda a seguir desarrollando más apps gratuitas.";
+"donate.short" = "Apoya las apps gratuitas";

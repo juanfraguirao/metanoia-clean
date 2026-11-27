@@ -1,0 +1,56 @@
+/* Cadenas del panel de la barra de menús */
+
+"mb.header.title" = "Estado del Mac";
+"mb.status.notScanned" = "Aún no se ha analizado. Ejecuta Análisis inteligente";
+"mb.status.good" = "Tu Mac está en buen estado";
+"mb.status.junk" = "Se encontraron %@ de basura";
+
+"mb.disk.title" = "Disco";
+"mb.disk.name" = "Macintosh HD";
+"mb.disk.available" = "disponibles de %@";
+"mb.disk.freeUp" = "Liberar";
+
+"mb.memory.title" = "Memoria";
+"mb.memory.pressure" = "Presión de memoria";
+"mb.memory.used" = "%@ de %@ en uso";
+"mb.memory.optimize" = "Optimizar";
+"mb.memory.optimizing" = "Optimizando…";
+"mb.memory.freed" = "Se liberaron %@";
+"mb.memory.done" = "Listo";
+"mb.memory.failed" = "No se pudo optimizar";
+
+"mb.battery.title" = "Batería";
+"mb.battery.charging" = "Cargando";
+"mb.battery.pluggedIn" = "Conectada a la corriente";
+"mb.battery.onBattery" = "Usando batería";
+"mb.battery.untilFull" = "%@ para completar la carga";
+"mb.battery.remaining" = "%@ restantes";
+"mb.battery.calculating" = "Calculando el tiempo restante…";
+"mb.battery.calculating.ac" = "Sin cargar";
+"mb.time.hm" = "%1$lld h %2$lld min";
+"mb.time.m" = "%lld min";
+
+"mb.cpu.title" = "Procesador";
+"mb.cpu.top" = "Mayor uso: %@";
+
+"mb.network.title" = "Red";
+"mb.network.connected" = "Wi-Fi conectado";
+"mb.network.disconnected" = "Wi-Fi desconectado";
+"mb.network.test" = "Probar velocidad";
+"mb.network.testing" = "Probando…";
+"mb.network.cancel" = "Cancelar";
+"mb.network.unavailable" = "La prueba de velocidad no está disponible en este Mac.";
+"mb.network.failed" = "No se pudo medir tu velocidad. Revisa tu conexión e inténtalo de nuevo.";
+
+"mb.drives.title" = "Unidades externas";
+"mb.drives.empty" = "No hay unidades externas conectadas";
+"mb.drives.free" = "%1$@ libres de %2$@";
+"mb.drives.eject" = "Expulsar";
+"mb.eject.busy" = "No se pudo expulsar «%@»: algo la sigue usando. Cierra sus archivos e inténtalo de nuevo.";
+"mb.eject.failed" = "No se pudo expulsar «%@».";
+
+"mb.footer.open" = "Abrir Metanoia Clean";
+"mb.footer.settings" = "Ajustes";
+"mb.footer.quit" = "Salir de Metanoia Clean";
+"mb.footer.madeBy" = "Hecho por";
+"mb.footer.studio" = "Studio Metanoia";

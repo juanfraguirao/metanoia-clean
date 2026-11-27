@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>privacy.confirm.message</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld item will be moved to the Trash. You may be signed out of some websites and your history will disappear.</string>
+			<key>many</key>
+			<string>%lld items will be moved to the Trash. You may be signed out of some websites and your history will disappear.</string>
+			<key>other</key>
+			<string>%lld items will be moved to the Trash. You may be signed out of some websites and your history will disappear.</string>
+		</dict>
+	</dict>
+	<key>maint.confirm.message</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld task will run.</string>
+			<key>many</key>
+			<string>%lld tasks will run one after another.</string>
+			<key>other</key>
+			<string>%lld tasks will run one after another.</string>
+		</dict>
+	</dict>
+	<key>maint.confirm.admin</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld task will run. macOS will ask for your password.</string>
+			<key>many</key>
+			<string>%lld tasks will run one after another. macOS will ask for your password for some of them.</string>
+			<key>other</key>
+			<string>%lld tasks will run one after another. macOS will ask for your password for some of them.</string>
+		</dict>
+	</dict>
+	<key>maint.thinSnapshots.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Local snapshots found: %lld</string>
+			<key>many</key>
+			<string>Local snapshots found: %lld</string>
+			<key>other</key>
+			<string>Local snapshots found: %lld</string>
+		</dict>
+	</dict>
+	<key>monitor.cores</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld core</string>
+			<key>many</key>
+			<string>%lld cores</string>
+			<key>other</key>
+			<string>%lld cores</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

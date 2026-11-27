@@ -1,0 +1,148 @@
+/* Sidebar */
+"sidebar.smartScan" = "Smart Scan";
+"sidebar.systemJunk" = "System Junk";
+"sidebar.trash" = "Trash";
+"sidebar.largeFiles" = "Large & Old Files";
+"sidebar.spaceLens" = "Space Lens";
+"sidebar.duplicates" = "Duplicates";
+"sidebar.uninstaller" = "Uninstaller";
+"sidebar.loginItems" = "Login Items";
+"sidebar.privacy" = "Privacy";
+"sidebar.maintenance" = "Maintenance";
+"sidebar.monitor" = "Monitor";
+"sidebar.madeBy" = "Made by";
+"group.cleanup" = "Cleanup";
+"group.space" = "Space";
+"group.apps" = "Apps";
+"group.protection" = "Protection";
+"group.speed" = "Speed";
+
+/* Common */
+"common.scan" = "Scan";
+"common.rescan" = "Scan again";
+"common.cancel" = "Cancel";
+"common.clean" = "Clean";
+"common.cleaning" = "Cleaning…";
+"common.done" = "Done";
+"common.review" = "Review";
+"common.open" = "Open";
+"common.selected" = "Selected";
+"common.donate" = "Donate";
+"common.comingSoon" = "This module is coming soon.";
+"common.showItems" = "Show items";
+"common.revealInFinder" = "Reveal in Finder";
+"scan.starting" = "Starting…";
+"scan.scanning" = "Scanning: %@";
+
+/* Full Disk Access */
+"fda.title" = "Allow Full Disk Access for a deeper scan";
+"fda.message" = "Metanoia Clean can't read some protected folders (like the Trash or Safari). Grant Full Disk Access in System Settings, then scan again. Your data never leaves your Mac.";
+"fda.open" = "Open System Settings";
+
+/* System Junk */
+"junk.label" = "Cleanup";
+"junk.title" = "System";
+"junk.title.highlight" = "Junk";
+"junk.intro" = "Find caches, logs and leftovers you can safely remove. You review everything before anything is cleaned.";
+"junk.results.title" = "Junk found";
+"junk.empty.title" = "Nothing to clean";
+"junk.empty.message" = "Your Mac is already tidy.";
+"junk.userCaches" = "User caches";
+"junk.userCaches.sub" = "Temporary files apps rebuild when needed";
+"junk.userLogs" = "User logs";
+"junk.userLogs.sub" = "Old log files from apps and the system";
+"junk.xcode" = "Xcode junk";
+"junk.xcode.sub" = "DerivedData, device support, simulator caches, archives";
+"junk.devCaches" = "Developer caches";
+"junk.devCaches.sub" = "npm, yarn, pnpm, pip, Homebrew, CocoaPods, Gradle";
+"junk.browsers" = "Browser caches";
+"junk.browsers.sub" = "Only caches. History and cookies are never touched";
+"junk.mail" = "Mail downloads";
+"junk.mail.sub" = "Attachments Mail saved to your Mac";
+"junk.iosUpdates" = "Old iOS/iPadOS updates";
+"junk.iosUpdates.sub" = "Downloaded firmware you no longer need";
+"junk.appIsOpen" = "App is open";
+"junk.notSelectedByDefault" = "Not selected by default";
+"junk.confirm.title" = "Clean selected items?";
+
+/* Results */
+"result.freed" = "Space freed";
+"result.trashNote" = "Empty the Trash to actually reclaim the space.";
+
+/* Trash */
+"trash.label" = "In the Trash";
+"trash.title" = "Trash";
+"trash.intro" = "See how much space is in your Trash and empty it when you're ready.";
+"trash.check" = "Check Trash";
+"trash.scanning" = "Reading the Trash…";
+"trash.empty" = "Empty Trash";
+"trash.emptying" = "Emptying the Trash…";
+"trash.openFinder" = "Open in Finder";
+"trash.empty.title" = "Trash is empty";
+"trash.empty.message" = "Nothing to remove here.";
+"trash.confirm.title" = "Empty the Trash?";
+"trash.confirm.message" = "This permanently deletes everything in the Trash. This can't be undone.";
+
+/* Smart Scan */
+"smart.label" = "Smart Scan";
+"smart.title" = "A lighter Mac,";
+"smart.title.highlight" = "in one tap";
+"smart.intro" = "Scans junk and the Trash in parallel and shows you what's safe to clean. Nothing is removed without your confirmation.";
+"smart.results.title" = "Ready to free";
+"smart.junk.detail" = "%@ selected as safe to clean";
+"smart.trash.needsAccess" = "Needs Full Disk Access";
+"smart.large.value" = "Explore";
+"smart.large.detail" = "Find big and old files taking up space.";
+"smart.clean" = "Clean %@";
+"smart.safeNote" = "Only safe, pre-selected items are cleaned. The Trash is never emptied automatically.";
+
+/* About */
+"about.menu" = "About Metanoia Clean";
+"about.version" = "Version %@";
+"about.tagline" = "Free and open-source Mac cleaner.";
+"about.license" = "MIT License";
+"about.studio" = "Visit Studio Metanoia";
+"about.copyright" = "© 2026 Studio Metanoia";
+
+/* Settings */
+"settings.placeholder" = "Settings are coming soon.";
+
+"fda.relaunchHint" = "After turning it on, reopen the app so macOS applies it.";
+"fda.relaunch" = "Reopen app";
+
+/* Plurals live in Localizable.stringsdict: common.itemsCount, common.moreItems, junk/smart.confirm.message, result.items, result.problems, trash.items */
+
+/* Menus */
+"menu.scan" = "Scan";
+"menu.scan.run" = "Scan / Rescan";
+"menu.scan.stop" = "Stop";
+"menu.trashSelection" = "Move Selection to Trash…";
+"menu.emptyTrash" = "Empty Trash…";
+"menu.go" = "Go";
+"menu.help.github" = "Metanoia Clean on GitHub";
+"menubar.settings" = "Settings…";
+"menubar.quit" = "Quit Metanoia Clean";
+
+/* Accessibility and context menus */
+"a11y.checked" = "Selected";
+"a11y.unchecked" = "Not selected";
+"a11y.mixed" = "Partially selected";
+"a11y.expanded" = "Expanded";
+"a11y.collapsed" = "Collapsed";
+"common.copyPath" = "Copy Path";
+"common.select" = "Select";
+"common.deselect" = "Deselect";
+"common.toggleAll" = "Select or deselect all";
+
+/* Full Disk Access */
+"fda.dragHint" = "Drag the icon into the list";
+
+/* Results */
+"result.skipped.reason" = "Protected by the safety rules";
+
+/* Settings */
+"settings.section.menuBar" = "Menu bar";
+
+"donate.title" = "Support Studio Metanoia";
+"donate.reason" = "Metanoia Clean is free. Your donation helps us keep building more free apps.";
+"donate.short" = "Support free apps";

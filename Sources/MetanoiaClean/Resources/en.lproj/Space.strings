@@ -1,0 +1,75 @@
+/* Space module strings */
+
+/* Large & Old Files */
+"large.label" = "Large & old files";
+"large.title" = "Find what takes";
+"large.title.highlight" = "the most space";
+"large.intro" = "Metanoia Clean looks through your home folder for big files you may have forgotten. Nothing is selected for you and nothing is deleted without your confirmation.";
+"large.threshold" = "Minimum size";
+"large.results.title" = "Large files:";
+"large.search" = "Search by name or folder";
+"large.older" = "Older than 1 year";
+"large.kind.video" = "Video";
+"large.kind.archive" = "Archive";
+"large.kind.diskImage" = "Disk image";
+"large.kind.installer" = "Installer";
+"large.kind.other" = "Other";
+"large.quickLook" = "Quick Look";
+"large.clearSelection" = "Clear selection";
+"large.moveToTrash" = "Move to Trash";
+"large.confirm.title" = "Move to the Trash?";
+"large.empty.title" = "Nothing big to show";
+"large.empty.message" = "No files match these filters. Try a lower minimum size or clear the filters.";
+
+/* Space Lens */
+"lens.label" = "Space Lens";
+"lens.title" = "See where your";
+"lens.title.highlight" = "space goes";
+"lens.root.home" = "Home";
+"lens.root.volume" = "Macintosh HD";
+"lens.root.choose" = "Choose folder…";
+"lens.back" = "Go up one level (Esc)";
+"lens.capacity" = "%@ used of %@ · %@ free";
+"lens.free" = "Free space";
+"lens.other" = "System and other";
+"lens.protected" = "Protected: Metanoia Clean won't move this to the Trash";
+"lens.moveToTrash" = "Move to Trash";
+"lens.confirm.title" = "Move to the Trash?";
+"lens.denied.title" = "Can't read this folder";
+"lens.denied.message" = "macOS is not letting Metanoia Clean look inside. Grant Full Disk Access and try again.";
+"lens.empty.title" = "This folder is empty";
+"lens.empty.message" = "There is nothing to show here.";
+
+/* Duplicates */
+"dup.label" = "Duplicates";
+"dup.title" = "Find identical";
+"dup.title.highlight" = "copies";
+"dup.intro" = "Pick the folders to check. Files are compared by their contents, so only exact copies are listed, and you always keep at least one of each.";
+"dup.folders" = "Folders to check";
+"dup.addFolder" = "Add folder";
+"dup.includeSmall" = "Include files under 1 MB";
+"dup.phase.collecting" = "Listing files…";
+"dup.phase.quick" = "Quick check: %lld of %lld";
+"dup.phase.full" = "Comparing contents: %lld of %lld";
+"dup.results.title" = "You can free";
+"dup.empty.title" = "No duplicates found";
+"dup.empty.message" = "These folders don't have identical files. Try adding more folders.";
+"dup.wasted" = "Wasted";
+"dup.keepOne" = "You must keep at least one copy";
+"dup.smartSelect" = "Smart select";
+"dup.moveToTrash" = "Move to Trash";
+"dup.confirm.title" = "Move to the Trash?";
+
+/* Space v2 */
+"large.col.name" = "Name";
+"large.col.folder" = "Folder";
+"large.col.kind" = "Kind";
+"large.col.lastUsed" = "Last used";
+"large.col.size" = "Size";
+"large.copyPath" = "Copy Path";
+"large.moveToTrashMenu" = "Move to Trash…";
+"lens.open" = "Open";
+"lens.moveToTrashMenu" = "Move to Trash…";
+"dup.dropHint" = "You can also drop folders here.";
+"dup.keepThis" = "Keep this one, select the others";
+"dup.each" = "%@ each";
