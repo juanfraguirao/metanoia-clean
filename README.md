@@ -18,7 +18,7 @@
   <img src="docs/screenshots/smart-scan.jpg" width="860" alt="Análisis inteligente">
 </p>
 
-> **Beta (v0.9.0).** Gracias por probarla. Si algo falla, abre un [issue](https://github.com/juanfraguirao/metanoia-clean/issues) o escríbenos.
+> **Beta (v0.9.1).** Gracias por probarla. Si algo falla, abre un [issue](https://github.com/juanfraguirao/metanoia-clean/issues) o escríbenos.
 
 ---
 
@@ -53,7 +53,7 @@
 
 ## Cómo instalarla
 
-1. **Descarga** el archivo `MetanoiaClean-0.9.0.dmg` desde la página de [versiones (Releases)](https://github.com/juanfraguirao/metanoia-clean/releases/latest).
+1. **Descarga** el archivo `MetanoiaClean-0.9.1.dmg` desde la página de [versiones (Releases)](https://github.com/juanfraguirao/metanoia-clean/releases/latest).
 2. **Ábrelo** y **arrastra Metanoia Clean a la carpeta Aplicaciones**.
 3. **Ábrela por primera vez.** Como todavía no está firmada por Apple, macOS mostrará un aviso de "desarrollador no identificado":
    - Cierra el aviso.
@@ -97,7 +97,7 @@ Más detalles en [ARCHITECTURE.md](ARCHITECTURE.md) y [RELEASING.md](RELEASING.m
 **Safety:** nothing is deleted without your confirmation; everything goes to the Trash (only "Empty Trash" is permanent and always asks first). A protected-folders policy keeps the system, iCloud, Mail, Messages, Keychain, Documents, Desktop and Photos off-limits. No accounts, no telemetry.
 
 ### Install
-1. Download `MetanoiaClean-0.9.0.dmg` from [Releases](https://github.com/juanfraguirao/metanoia-clean/releases/latest).
+1. Download `MetanoiaClean-0.9.1.dmg` from [Releases](https://github.com/juanfraguirao/metanoia-clean/releases/latest).
 2. Open it and drag **Metanoia Clean** to **Applications**.
 3. First launch: macOS warns about an unidentified developer (the app isn't notarized yet). Go to **System Settings → Privacy & Security** and click **Open Anyway**.
 4. Grant **Full Disk Access** when the app asks (button in the app → enable Metanoia Clean → **Reopen app**).

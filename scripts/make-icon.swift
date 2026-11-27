@@ -19,12 +19,8 @@ let path = NSBezierPath(roundedRect: body, xRadius: body.width * 0.2237, yRadius
 NSColor(srgbRed: 0x10/255, green: 0x10/255, blue: 0x10/255, alpha: 1).setFill()
 path.fill()
 path.addClip()
-// The source has a lot of black padding: crop to its central glyph (~575px square) so the icon reads well.
-let crop = NSRect(x: 627 - 300, y: 1254 - 627 - 300, width: 600, height: 600)
-let iconSide = body.width * 0.78
-let r = CGRect(x: body.midX - iconSide / 2, y: body.midY - iconSide / 2, width: iconSide, height: iconSide)
-// plusLighter: the source's pure-black background adds nothing, so #101010 shows through.
-src.draw(in: r, from: crop, operation: .plusLighter, fraction: 1)
+// The Studio Metanoia logo (logo-perfil) is a full-bleed square: fill the whole squircle with it.
+src.draw(in: body, from: .zero, operation: .sourceOver, fraction: 1)
 NSGraphicsContext.restoreGraphicsState()
 try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: output))
 print("Wrote \(output)")
