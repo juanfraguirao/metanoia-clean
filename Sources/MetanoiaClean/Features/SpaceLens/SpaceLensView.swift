@@ -161,7 +161,7 @@ struct SpaceLensView: View {
         return url.lastPathComponent
     }
 
-    // MARK: Treemap
+    // MARK: Map
 
     private var treemapArea: some View {
         ZStack {
@@ -173,8 +173,9 @@ struct SpaceLensView: View {
             } else if model.nodes.isEmpty && !model.isLoading {
                 EmptyState(icon: "folder", title: L("lens.empty.title"), message: L("lens.empty.message"))
             } else {
-                TreemapView(tiles: model.tiles, revision: model.tilesRevision, depth: model.trail.count,
-                            hover: model.hover, selection: model.selection, actions: actions)
+                SunburstView(tiles: model.tiles, title: crumbName(model.current, first: model.trail.count == 1),
+                             totalSize: model.totalSize, canGoUp: model.canGoUp, goUp: { model.goUp() },
+                             hover: model.hover, selection: model.selection, actions: actions)
                     .id(model.current)
                     .transition(.opacity)
             }
@@ -242,7 +243,7 @@ struct SpaceNodeActions {
     let trash: (SpaceNode) -> Void
 }
 
-private struct SpaceNodeMenu: View {
+struct SpaceNodeMenu: View {
     let node: SpaceNode
     let actions: SpaceNodeActions
 
@@ -313,153 +314,5 @@ private struct SpaceRow: View {
         .contextMenu { SpaceNodeMenu(node: node, actions: actions) }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(node.name), \(node.sizeText)")
-    }
-}
-
-// MARK: - Treemap
-
-/// Draws the tiles. Its inputs are the tiles, the selection and the size: hover and mouse position are handled by
-/// `TreemapInteractionLayer`, so moving the pointer never re-lays-out or redraws this canvas.
-struct TreemapView: View {
-    let tiles: [SpaceNode]
-    let revision: Int
-    let depth: Int
-    let hover: SpaceHover
-    let selection: Set<String>
-    fileprivate let actions: SpaceNodeActions
-
-    @State private var layoutCache = TreemapLayoutCache()
-
-    private static let shades: [UInt32] = [0x4A1590, 0x5A19AE, 0x6B1FC9, 0x7A2BE0, 0x5412A0, 0x6420BA]
-    private static let fileShades: [UInt32] = [0x2F2745, 0x362B52, 0x3C3160]
-
-    private func color(_ node: SpaceNode, index: Int) -> Color {
-        switch node.kind {
-        case .free: return Color(hex: 0x181818)
-        case .other, .merged: return Color(hex: 0x2A2A2A)
-        case .item:
-            if selection.contains(node.id) { return Theme.gold }
-            if node.isDirectory { return Color(hex: Self.shades[(index + depth) % Self.shades.count]) }
-            return Color(hex: Self.fileShades[index % Self.fileShades.count])
-        }
-    }
-
-    var body: some View {
-        GeometryReader { geo in
-            let layout = layoutCache.rects(for: tiles, revision: revision, size: geo.size)
-            ZStack(alignment: .topLeading) {
-                Canvas { ctx, _ in
-                    for (i, node) in tiles.enumerated() where i < layout.count {
-                        let r = layout[i].insetBy(dx: 0.75, dy: 0.75)
-                        guard r.width >= 1.5, r.height >= 1.5 else { continue }
-                        let path = Path(roundedRect: r, cornerRadius: 3)
-                        let isGold = selection.contains(node.id)
-                        ctx.fill(path, with: .color(color(node, index: i).opacity(node.kind == .free ? 1 : 0.92)))
-                        if node.kind == .free {
-                            ctx.stroke(path, with: .color(Theme.line2), style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
-                        }
-                        // Labels are only resolved for tiles big enough to show them.
-                        if r.width > 78, r.height > 36 {
-                            var inner = ctx
-                            inner.clip(to: Path(r.insetBy(dx: 2, dy: 2)))
-                            let fg: Color = isGold ? Color.black : Theme.text
-                            inner.draw(ctx.resolve(Text(node.name).font(.system(size: 12, weight: .semibold)).foregroundStyle(fg)),
-                                       at: CGPoint(x: r.minX + 8, y: r.minY + 6), anchor: .topLeading)
-                            inner.draw(ctx.resolve(Text(node.sizeText).font(.system(size: 10.5, design: .monospaced))
-                                .foregroundStyle(fg.opacity(0.75))),
-                                       at: CGPoint(x: r.minX + 8, y: r.minY + 22), anchor: .topLeading)
-                        }
-                    }
-                }
-                .accessibilityChildren {
-                    ForEach(tiles) { node in Text("\(node.name), \(node.sizeText)") }
-                }
-                TreemapInteractionLayer(tiles: tiles, rects: layout, size: geo.size, hover: hover, actions: actions)
-            }
-        }
-    }
-}
-
-/// Pointer handling, hover highlight and tooltip. Only this small view re-renders on mouse moves.
-private struct TreemapInteractionLayer: View {
-    let tiles: [SpaceNode]
-    let rects: [CGRect]
-    let size: CGSize
-    @ObservedObject var hover: SpaceHover
-    let actions: SpaceNodeActions
-
-    @State private var mouse: CGPoint = .zero
-
-    private func hitIndex(_ p: CGPoint) -> Int? {
-        rects.indices.first { rects[$0].width > 0 && rects[$0].contains(p) }
-    }
-
-    private var hoveredIndex: Int? {
-        guard let id = hover.id else { return nil }
-        return tiles.firstIndex { $0.id == id }
-    }
-
-    var body: some View {
-        ZStack(alignment: .topLeading) {
-            Color.clear.contentShape(Rectangle())
-            if let i = hoveredIndex, i < rects.count, tiles[i].kind == .item {
-                let r = rects[i].insetBy(dx: 0.75, dy: 0.75)
-                RoundedRectangle(cornerRadius: 3, style: .continuous).fill(Theme.gold.opacity(0.92))
-                    .frame(width: max(r.width, 0), height: max(r.height, 0))
-                    .offset(x: r.minX, y: r.minY)
-                    .allowsHitTesting(false)
-                if r.width > 78, r.height > 36 {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(tiles[i].name).font(.system(size: 12, weight: .semibold)).lineLimit(1)
-                        Text(tiles[i].sizeText).font(.system(size: 10.5, design: .monospaced)).opacity(0.75)
-                    }
-                    .foregroundStyle(Color.black)
-                    .padding(.leading, 8).padding(.top, 6)
-                    .frame(width: max(r.width - 4, 0), height: max(r.height - 4, 0), alignment: .topLeading)
-                    .clipped()
-                    .offset(x: r.minX + 2, y: r.minY + 2)
-                    .allowsHitTesting(false)
-                }
-            }
-            if let i = hoveredIndex, i < rects.count, rects[i].contains(mouse) {
-                tooltip(tiles[i])
-                    .position(x: min(max(mouse.x + 14, 80), max(size.width - 90, 80)),
-                              y: min(max(mouse.y + 26, 20), max(size.height - 24, 20)))
-                    .allowsHitTesting(false)
-            }
-        }
-        .onContinuousHover { phase in
-            switch phase {
-            case .active(let p):
-                mouse = p
-                let id = hitIndex(p).map { tiles[$0].id }
-                if id != hover.id { hover.id = id }
-            case .ended:
-                hover.id = nil
-            }
-        }
-        // Single click selects, double click enters.
-        .gesture(
-            SpatialTapGesture(count: 2).onEnded { e in
-                if let i = hitIndex(e.location) { actions.enter(tiles[i]) }
-            }
-            .exclusively(before: SpatialTapGesture().onEnded { e in
-                if let i = hitIndex(e.location) { actions.toggle(tiles[i]) }
-            })
-        )
-        .contextMenu {
-            if let i = hoveredIndex { SpaceNodeMenu(node: tiles[i], actions: actions) }
-        }
-    }
-
-    private func tooltip(_ node: SpaceNode) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(node.name).font(.system(size: 12, weight: .semibold)).lineLimit(1)
-            Text(node.sizeText).font(.mcLabel(10.5)).foregroundStyle(Theme.gold)
-        }
-        .padding(.horizontal, 10).padding(.vertical, 6)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Theme.line2, lineWidth: 1))
-        .frame(maxWidth: 220)
     }
 }

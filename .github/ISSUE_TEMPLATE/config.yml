@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "💬 Preguntas · Questions"
+    url: https://github.com/juanfraguirao/metanoia-clean/discussions
+    about: Dudas generales, ayuda para instalar · General questions and install help

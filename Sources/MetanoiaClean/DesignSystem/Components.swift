@@ -376,32 +376,41 @@ struct FullDiskAccessCard: View {
         Group {
             if !granted {
                 GlassCard {
-                    HStack(spacing: 14) {
-                        Image(systemName: "lock.shield").font(.system(size: 24, weight: .light)).foregroundStyle(Theme.gold)
-                            .accessibilityHidden(true)
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(L("fda.title")).font(.system(size: 14, weight: .semibold))
-                            Text(L("fda.message")).font(.system(size: 12)).foregroundStyle(Theme.muted)
-                            Text(L("fda.relaunchHint")).font(.system(size: 11)).foregroundStyle(Theme.muted.opacity(0.8))
+                    VStack(alignment: .leading, spacing: 14) {
+                        // Text first, full width, so it never collapses into a narrow column.
+                        HStack(alignment: .top, spacing: 12) {
+                            Image(systemName: "lock.shield").font(.system(size: 22, weight: .light)).foregroundStyle(Theme.gold)
+                                .accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(L("fda.title")).font(.system(size: 14, weight: .semibold))
+                                Text(L("fda.message")).font(.system(size: 12)).foregroundStyle(Theme.muted)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                Text(L("fda.relaunchHint")).font(.system(size: 11)).foregroundStyle(Theme.muted.opacity(0.8))
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        Spacer()
-                        VStack(spacing: 4) {
-                            Image(nsImage: NSApp.applicationIconImage)
-                                .resizable().scaledToFit().frame(width: 44, height: 44)
-                                .draggable(Bundle.main.bundleURL)
-                                .accessibilityLabel(AppConfig.appName)
-                            Text(L("fda.dragHint")).font(.system(size: 10)).foregroundStyle(Theme.muted)
-                                .multilineTextAlignment(.center).frame(maxWidth: 90)
-                        }
-                        VStack(alignment: .trailing, spacing: 8) {
+                        // Actions row: draggable icon + buttons.
+                        HStack(spacing: 12) {
+                            HStack(spacing: 8) {
+                                Image(nsImage: NSApp.applicationIconImage)
+                                    .resizable().scaledToFit().frame(width: 34, height: 34)
+                                    .draggable(Bundle.main.bundleURL)
+                                    .accessibilityLabel(AppConfig.appName)
+                                Text(L("fda.dragHint")).font(.system(size: 11)).foregroundStyle(Theme.muted)
+                                    .lineLimit(2).frame(maxWidth: 120, alignment: .leading)
+                            }
+                            Spacer(minLength: 8)
+                            SecondaryButton(title: L("fda.relaunch"), icon: "arrow.clockwise") { Permissions.relaunch() }
                             SecondaryButton(title: L("fda.open"), icon: "gearshape") {
                                 Permissions.openFullDiskAccessSettings()
                                 ToastCenter.settingsOpened()
                             }
-                            SecondaryButton(title: L("fda.relaunch"), icon: "arrow.clockwise") { Permissions.relaunch() }
                         }
+                        .padding(.leading, 34)
                     }
                 }
+                .frame(maxWidth: 760)
             }
         }
         .onAppear { granted = Permissions.hasFullDiskAccess() }

@@ -7,6 +7,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Dark only, app-wide (windows, sheets, menu bar panel, Settings).
         NSApp.appearance = NSAppearance(named: .darkAqua)
         NSApp.activate()
+        WindowSnapshot.runIfRequested()
     }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         // Keep running in the menu bar when that option is on (default).
@@ -97,5 +98,32 @@ struct SettingsView: View {
         .formStyle(.grouped)
         .toggleStyle(.switch)
         .frame(width: 460, height: 330)
+    }
+}
+
+
+/// Developer helper: `--capture <file.png> [--size WxH]` renders the main window at Retina
+/// resolution into a PNG (for README/website screenshots), then quits.
+enum WindowSnapshot {
+    @MainActor static func runIfRequested() {
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "--capture"), i + 1 < args.count else { return }
+        let out = URL(fileURLWithPath: args[i + 1])
+        var size = NSSize(width: 1280, height: 820)
+        if let j = args.firstIndex(of: "--size"), j + 1 < args.count {
+            let p = args[j + 1].split(separator: "x").compactMap { Double($0) }
+            if p.count == 2 { size = NSSize(width: p[0], height: p[1]) }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            guard let win = NSApp.windows.first(where: { $0.isVisible && $0.contentView != nil && $0.frame.width > 400 }) else { exit(1) }
+            win.setContentSize(size)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
+                guard let view = win.contentView?.superview ?? win.contentView,
+                      let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { exit(1) }
+                view.cacheDisplay(in: view.bounds, to: rep)
+                try? rep.representation(using: .png, properties: [:])?.write(to: out)
+                exit(0)
+            }
+        }
     }
 }

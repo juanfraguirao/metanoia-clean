@@ -73,3 +73,4 @@
 "dup.dropHint" = "You can also drop folders here.";
 "dup.keepThis" = "Keep this one, select the others";
 "dup.each" = "%@ each";
+"lens.hint.up" = "Click to go up";
