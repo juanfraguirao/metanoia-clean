@@ -3,7 +3,7 @@ import Foundation
 enum AppConfig {
     static let appName = "Metanoia Clean"
     // Single source of truth for the version: scripts/build-app.sh reads this line.
-    static let version = "1.0.0"
+    static let version = "1.0.1"
     /// Release channel shown next to the version (empty string hides it).
     static let channel = ""
     /// "v0.9.0 · Beta" — shown in the sidebar corner, About and Settings.

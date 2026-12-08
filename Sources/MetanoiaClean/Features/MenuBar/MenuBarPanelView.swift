@@ -139,6 +139,13 @@ struct MenuBarPanelView: View {
         .preferredColorScheme(.dark)
         .onAppear { adapter.start(); volumes.refresh() }
         .onDisappear { adapter.stop(); actions.cancelSpeedTest() }
+        // MenuBarExtra(.window) keeps this view alive and doesn't reliably send onAppear/
+        // onDisappear on every open/close, so follow the panel window's real visibility:
+        // otherwise the readings (e.g. battery %) froze until the app was relaunched.
+        .background(PanelVisibilityObserver { visible in
+            if visible { adapter.start(); volumes.refresh() }
+            else { adapter.stop(); actions.cancelSpeedTest() }
+        })
     }
 
     // MARK: Header
@@ -392,5 +399,54 @@ struct MenuBarPanelView: View {
         NSApp.keyWindow?.close()
         openWindow(id: "main")
         NSApp.activate()
+    }
+}
+
+
+/// Reports when the window that hosts this view becomes visible on screen or goes away
+/// (occlusion + key changes), which is reliable for the menu bar extra panel.
+private struct PanelVisibilityObserver: NSViewRepresentable {
+    let onChange: (Bool) -> Void
+
+    func makeNSView(context: Context) -> NSView {
+        let v = ObserverView(); v.onChange = onChange; return v
+    }
+    func updateNSView(_ nsView: NSView, context: Context) {
+        (nsView as? ObserverView)?.onChange = onChange
+    }
+
+    final class ObserverView: NSView {
+        var onChange: ((Bool) -> Void)?
+        private var tokens: [NSObjectProtocol] = []
+        private var lastVisible: Bool?
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            tokens.forEach(NotificationCenter.default.removeObserver)
+            tokens = []
+            guard let win = window else { report(false); return }
+            let names: [Notification.Name] = [NSWindow.didChangeOcclusionStateNotification,
+                                              NSWindow.didBecomeKeyNotification,
+                                              NSWindow.didResignKeyNotification]
+            for n in names {
+                tokens.append(NotificationCenter.default.addObserver(forName: n, object: win, queue: .main) { [weak self] _ in
+                    self?.evaluate()
+                })
+            }
+            evaluate()
+        }
+
+        private func evaluate() {
+            guard let win = window else { report(false); return }
+            report(win.isVisible && win.occlusionState.contains(.visible))
+        }
+
+        private func report(_ visible: Bool) {
+            guard visible != lastVisible else { return }
+            lastVisible = visible
+            onChange?(visible)
+        }
+
+        deinit { tokens.forEach(NotificationCenter.default.removeObserver) }
     }
 }
